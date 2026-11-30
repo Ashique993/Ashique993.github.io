@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashique993.github.io/sitemap.xml
+
