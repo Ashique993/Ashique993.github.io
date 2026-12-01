@@ -27,19 +27,22 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
+          cache-dependency-path: portfolio/package-lock.json
 
       - name: Install dependencies
+        working-directory: portfolio
         run: npm ci
 
       - name: Build site
+        working-directory: portfolio
         env:
-          VITE_BASE: /
+          VITE_BASE: /portfolio/
         run: npm run build
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: portfolio/dist
 
   deploy:
     environment:
@@ -51,4 +54,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
