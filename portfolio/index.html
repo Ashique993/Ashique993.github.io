@@ -1,1678 +1,1390 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Ashiq S - AI &amp; Data Science Portfolio</title>
-    <meta name="description" content="Portfolio of Mohammed Ashiq S - Python &amp; AI Developer, Google Developer Groups Salem Organizer">
-    
-    <!-- GSAP CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            /* Modern Color Palette */
-            --color-dark-navy: #0F172A;
-            --color-slate-800: #1E293B;
-            --color-slate-700: #334155;
-            --color-slate-600: #475569;
-            --color-slate-500: #64748B;
-            --color-slate-400: #94A3B8;
-            --color-white: #FFFFFF;
-            --color-electric-blue: #3B82F6;
-            --color-purple: #8B5CF6;
-            --color-cyan: #06B6D4;
-            --color-success: #10B981;
-            --color-warning: #F59E0B;
-            
-            /* Glassmorphism */
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            
-            /* Typography */
-            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            
-            /* Spacing */
-            --section-padding: 100px;
-            --container-padding: 20px;
-            
-            /* Animations */
-            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            font-family: var(--font-primary);
-            background: linear-gradient(135deg, var(--color-dark-navy) 0%, var(--color-slate-800) 100%);
-            color: var(--color-white);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        /* Scroll Progress Indicator */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: rgba(255, 255, 255, 0.1);
-            z-index: 9999;
-        }
-        
-        .scroll-progress__bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--color-electric-blue), var(--color-purple));
-            width: 0%;
-            transition: width 0.1s ease;
-        }
-        
-        /* Navigation */
-        .nav {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 50px;
-            padding: 15px 30px;
-            z-index: 1000;
-            box-shadow: var(--glass-shadow);
-        }
-        
-        .nav__list {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-            align-items: center;
-        }
-        
-        .nav__link {
-            color: var(--color-white);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 14px;
-            padding: 8px 16px;
-            border-radius: 25px;
-            transition: var(--transition-smooth);
-            position: relative;
-        }
-        
-        .nav__link:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        .nav__link.active {
-            background: var(--color-electric-blue);
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
-        }
-        
-        /* Theme Toggle */
-        .theme-toggle {
-            background: none;
-            border: 1px solid var(--glass-border);
-            color: var(--color-white);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            transition: var(--transition-smooth);
-        }
-        
-        .theme-toggle:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: rotate(180deg);
-        }
-        
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 var(--container-padding);
-        }
-        
-        /* Section */
-        .section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: var(--section-padding) 0;
-            position: relative;
-        }
-        
-        /* Particles Background */
-        .particles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: -1;
-        }
-        
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-        }
-        
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            position: relative;
-        }
-        
-        .hero__greeting {
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
-            font-weight: 300;
-            color: var(--color-slate-400);
-            margin-bottom: 20px;
-        }
-        
-        .hero__name {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-electric-blue) 50%, var(--color-purple) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 30px;
-            line-height: 1.1;
-        }
-        
-        .hero__title {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            color: var(--color-cyan);
-            margin-bottom: 40px;
-            font-weight: 500;
-        }
-        
-        .hero__cta {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 50px;
-        }
-        
-        .btn {
-            padding: 15px 30px;
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            transition: var(--transition-spring);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn--primary {
-            background: linear-gradient(135deg, var(--color-electric-blue), var(--color-purple));
-            color: var(--color-white);
-            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
-        }
-        
-        .btn--secondary {
-            background: transparent;
-            border: 2px solid var(--color-electric-blue);
-            color: var(--color-electric-blue);
-        }
-        
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* About Section */
-        .about {
-            background: rgba(255, 255, 255, 0.02);
-        }
-        
-        .section__title {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 80px;
-            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-electric-blue) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .about__content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-        
-        .about__text {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: var(--color-slate-400);
-        }
-        
-        .about__cards {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-        
-        .card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 30px;
-            transition: var(--transition-smooth);
-            box-shadow: var(--glass-shadow);
-        }
-        
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--color-electric-blue);
-            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
-        }
-        
-        .card__title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: var(--color-white);
-        }
-        
-        .card__text {
-            color: var(--color-slate-400);
-            line-height: 1.6;
-        }
-        
-        /* Skills Section */
-        .skills__grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-        
-        .skill-category {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: var(--glass-shadow);
-        }
-        
-        .skill-category__title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 30px;
-            color: var(--color-cyan);
-            text-align: center;
-        }
-        
-        .skill-item {
-            margin-bottom: 25px;
-        }
-        
-        .skill-item__header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-        
-        .skill-item__name {
-            font-weight: 500;
-            color: var(--color-white);
-        }
-        
-        .skill-item__percentage {
-            font-weight: 600;
-            color: var(--color-electric-blue);
-        }
-        
-        .skill-bar {
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        
-        .skill-bar__fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--color-electric-blue), var(--color-purple));
-            border-radius: 10px;
-            width: 0%;
-            transition: width 1.5s ease-in-out;
-        }
-        
-        /* Experience Section */
-        .experience__timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .experience__timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--color-electric-blue), var(--color-purple));
-            transform: translateX(-50%);
-        }
-        
-        .timeline-item {
-            position: relative;
-            margin-bottom: 60px;
-            width: calc(50% - 30px);
-        }
-        
-        .timeline-item:nth-child(odd) {
-            left: 0;
-        }
-        
-        .timeline-item:nth-child(even) {
-            left: calc(50% + 30px);
-        }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--color-electric-blue);
-            border-radius: 50%;
-            top: 20px;
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-        }
-        
-        .timeline-item:nth-child(odd)::before {
-            right: -40px;
-        }
-        
-        .timeline-item:nth-child(even)::before {
-            left: -40px;
-        }
-        
-        .timeline-content {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: var(--glass-shadow);
-            transition: var(--transition-smooth);
-        }
-        
-        .timeline-content:hover {
-            transform: translateY(-5px);
-            border-color: var(--color-electric-blue);
-        }
-        
-        .timeline-content__company {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--color-white);
-            margin-bottom: 10px;
-        }
-        
-        .timeline-content__position {
-            color: var(--color-cyan);
-            font-weight: 500;
-            margin-bottom: 10px;
-        }
-        
-        .timeline-content__duration {
-            color: var(--color-slate-400);
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-        }
-        
-        .timeline-content__description {
-            color: var(--color-slate-400);
-            line-height: 1.6;
-        }
-        
-        /* Projects Section */
-        .projects__grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-        }
-        
-        .project-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: var(--glass-shadow);
-            transition: var(--transition-smooth);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transform-style: preserve-3d;
-        }
-        
-        .project-card:hover {
-            transform: rotateY(5deg) rotateX(5deg) translateY(-10px);
-            border-color: var(--color-electric-blue);
-            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.3);
-        }
-        
-        .project-card__title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--color-white);
-            margin-bottom: 15px;
-        }
-        
-        .project-card__description {
-            color: var(--color-slate-400);
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-        
-        .project-card__tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        
-        .tech-tag {
-            background: rgba(59, 130, 246, 0.2);
-            color: var(--color-electric-blue);
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid rgba(59, 130, 246, 0.3);
-        }
-        
-        .project-card__category {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--color-purple);
-            color: var(--color-white);
-            padding: 5px 15px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-        
-        /* Contact Section */
-        .contact {
-            background: rgba(255, 255, 255, 0.02);
-        }
-        
-        .contact__content {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        .contact__text {
-            font-size: 1.2rem;
-            color: var(--color-slate-400);
-            margin-bottom: 50px;
-            line-height: 1.8;
-        }
-        
-        .contact__form {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: var(--glass-shadow);
-        }
-        
-        .form-group {
-            margin-bottom: 25px;
-            text-align: left;
-        }
-        
-        .form-label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: var(--color-white);
-        }
-        
-        .form-input,
-        .form-textarea {
-            width: 100%;
-            padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 10px;
-            color: var(--color-white);
-            font-family: inherit;
-            font-size: 16px;
-            transition: var(--transition-smooth);
-        }
-        
-        .form-input:focus,
-        .form-textarea:focus {
-            outline: none;
-            border-color: var(--color-electric-blue);
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
-            transform: translateY(-2px);
-        }
-        
-        .form-textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-        
-        .contact__links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .contact__link {
-            color: var(--color-electric-blue);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition-smooth);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .contact__link:hover {
-            color: var(--color-purple);
-            transform: translateY(-2px);
-        }
-        
-        /* Footer */
-        .footer {
-            background: var(--color-dark-navy);
-            padding: 40px 0;
-            text-align: center;
-            border-top: 1px solid var(--glass-border);
-        }
-        
-        .footer__text {
-            color: var(--color-slate-400);
-        }
-        
-        /* Scroll to Top Button */
-        .scroll-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: var(--color-electric-blue);
-            border: none;
-            border-radius: 50%;
-            color: var(--color-white);
-            font-size: 20px;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition-smooth);
-            z-index: 1000;
-        }
-        
-        .scroll-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .scroll-top:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
-        }
-        
-        /* Mobile Responsiveness */
-        @media (max-width: 768px) {
-            .nav {
-                position: fixed;
-                top: 10px;
-                left: 10px;
-                right: 10px;
-                transform: none;
-                padding: 10px 20px;
-            }
-            
-            .nav__list {
-                gap: 15px;
-                font-size: 12px;
-            }
-            
-            .nav__link {
-                padding: 6px 12px;
-                font-size: 12px;
-            }
-            
-            .section {
-                padding: 60px 0;
-            }
-            
-            .about__content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            
-            .skills__grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .experience__timeline::before {
-                left: 20px;
-            }
-            
-            .timeline-item {
-                width: calc(100% - 60px);
-                left: 60px !important;
-            }
-            
-            .timeline-item::before {
-                left: -50px !important;
-            }
-            
-            .projects__grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .hero__cta {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .contact__links {
-                flex-direction: column;
-                gap: 20px;
-            }
-        }
-        
-        /* Animations */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        .float {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        /* Loading Screen */
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--color-dark-navy);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10000;
-        }
-        
-        .loader__text {
-            font-size: 2rem;
-            font-weight: 600;
-            color: var(--color-white);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammed Ashiq S — AI Developer &amp; AI Engineer</title>
+  <meta name="description"
+    content="Mohammed Ashiq S is an AI Developer specializing in building AI-powered applications, LLM-driven workflows, intelligent automation systems, and full-stack solutions with FastAPI, React, TypeScript, and cloud deployment.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#F8F7F4">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ashique993.github.io/">
+  <meta property="og:title" content="Mohammed Ashiq S — AI Developer &amp; AI Engineer">
+  <meta property="og:description"
+    content="Engineering AI-powered applications, LLM-driven workflows, intelligent automation systems, and full-stack solutions with FastAPI, React, and cloud VMs.">
+  <meta property="og:image" content="/og-default.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohammed Ashiq S — AI Developer &amp; AI Engineer">
+  <meta name="twitter:description"
+    content="Engineering AI-powered applications, LLM-driven workflows, intelligent automation systems, and full-stack solutions with FastAPI, React, and cloud VMs.">
+  <meta name="twitter:image" content="/og-default.png">
+
+  <!-- Google Fonts: Editorial Serif + Technical Monospace + Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Inline Loading Screen Styles -->
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #11141A;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    #app-loader {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #F8F7F4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999999;
+      overflow: hidden;
+    }
+
+    .loader-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .loader-spinner-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 2rem;
+    }
+
+    .loader-orbital-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+
+    .loader-orbital-ring:nth-child(1) {
+      border-top-color: #1D4ED8;
+      border-right-color: #1D4ED8;
+      animation: spinCW 1.4s linear infinite;
+    }
+
+    .loader-orbital-ring:nth-child(2) {
+      inset: 8px;
+      border-bottom-color: #0284C7;
+      border-left-color: #0284C7;
+      animation: spinCCW 2.2s linear infinite;
+    }
+
+    .loader-core-pulse {
+      position: absolute;
+      inset: 20px;
+      background: radial-gradient(circle, #1D4ED8 0%, rgba(29, 78, 216, 0.15) 70%, transparent 100%);
+      border-radius: 50%;
+      animation: pulseCore 1.6s ease-in-out infinite alternate;
+    }
+
+    .loader-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #11141A;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .loader-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #344054;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 2rem;
+    }
+
+    .loader-bar-wrap {
+      width: 100%;
+      height: 3px;
+      background: #E2E0D8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+
+    .loader-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #1D4ED8, #0284C7);
+      border-radius: 999px;
+      transition: width 0.15s ease-out;
+    }
+
+    .loader-footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #475467;
+    }
+
+    @keyframes spinCW {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spinCCW {
+      100% {
+        transform: rotate(-360deg);
+      }
+    }
+
+    @keyframes pulseCore {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: scale(1.18);
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="/src/styles/portfolio.css">
 </head>
+
 <body>
-    <!-- Loading Screen -->
-    <div class="loader" id="loader">
-        <div class="loader__text">Loading...</div>
+  <!-- Accessible Skip Link (Awwwards Criterion) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Custom Kinetic Cursor (Pointer: fine only) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- =======================================================================
+       PRELOADER BOOT SCREEN
+       ======================================================================= -->
+  <div id="app-loader" role="status" aria-live="polite">
+    <div class="loader-box">
+      <div class="loader-spinner-wrap" aria-hidden="true">
+        <div class="loader-orbital-ring"></div>
+        <div class="loader-orbital-ring"></div>
+        <div class="loader-core-pulse"></div>
+      </div>
+      <div class="loader-title">Mohammed Ashiq S</div>
+      <div class="loader-subtitle">AI Developer • LLM Applications • Full-Stack Systems</div>
+
+      <div class="loader-bar-wrap">
+        <div class="loader-bar-fill" id="loader-bar"></div>
+      </div>
+
+      <div class="loader-footer">
+        <span class="loader-log" id="loader-log">Initializing runtime environment...</span>
+        <span class="loader-pct" id="loader-pct">0%</span>
+      </div>
     </div>
-    
-    <!-- Scroll Progress -->
-    <div class="scroll-progress">
-        <div class="scroll-progress__bar" id="scrollProgressBar"></div>
-    </div>
-    
-    <!-- Navigation -->
-    <nav class="nav" id="nav">
-        <ul class="nav__list">
-            <li><a href="#hero" class="nav__link active" data-section="hero">Home</a></li>
-            <li><a href="#about" class="nav__link" data-section="about">About</a></li>
-            <li><a href="#skills" class="nav__link" data-section="skills">Skills</a></li>
-            <li><a href="#experience" class="nav__link" data-section="experience">Experience</a></li>
-            <li><a href="#projects" class="nav__link" data-section="projects">Projects</a></li>
-            <li><a href="#contact" class="nav__link" data-section="contact">Contact</a></li>
-            <li><button class="theme-toggle" id="themeToggle">🌙</button></li>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-indicator" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Atmospheric Parallax Particles -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-wrap">
+
+    <!-- =======================================================================
+         NAVIGATION BAR
+         ======================================================================= -->
+    <header class="site-nav-container">
+      <nav class="nav-dock-bar" aria-label="Main Navigation">
+        <a href="#hero" class="nav-identity" aria-label="Mohammed Ashiq S Homepage">
+          <span class="live-beacon" title="Open to opportunities"></span>
+          <span>Mohammed Ashiq S</span>
+        </a>
+
+        <ul class="nav-links-list">
+          <li><a href="#hero" class="nav-item-link">Home</a></li>
+          <li><a href="#about" class="nav-item-link">About</a></li>
+          <li><a href="#expertise" class="nav-item-link">Expertise</a></li>
+          <li><a href="#projects" class="nav-item-link">Projects</a></li>
+          <li><a href="#workflow" class="nav-item-link">Workflow</a></li>
+          <li><a href="#skills" class="nav-item-link">Skills</a></li>
+          <li><a href="#experience" class="nav-item-link">Experience</a></li>
+          <li><a href="#education" class="nav-item-link">Education</a></li>
+          <li><a href="#contact" class="nav-item-link">Contact</a></li>
         </ul>
-    </nav>
-    
-    <!-- Hero Section -->
-    <section class="section hero" id="hero">
-        <div class="particles" id="particles"></div>
-        <div class="container">
-            <div class="hero__greeting" id="greeting">Hi, I'm</div>
-            <h1 class="hero__name" id="heroName">Mohammed Ashiq S</h1>
-            <div class="hero__title" id="heroTitle">Python &amp; AI Developer | Google Developer Groups Salem Organizer</div>
-            <div class="hero__cta" id="heroCta">
-                <a href="#projects" class="btn btn--primary">View My Work</a>
-                <a href="#contact" class="btn btn--secondary">Get In Touch</a>
-            </div>
+
+        <div class="nav-cta-wrap">
+          <a href="/resume.pdf" download="Mohammed_Ashiq_S_Resume.pdf" class="nav-action-cta"
+            aria-label="Download Resume PDF">
+            <span>Download Resume</span>
+          </a>
+          <button type="button" class="nav-mobile-toggle" id="nav-toggle" aria-label="Toggle navigation menu"
+            aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
         </div>
-    </section>
-    
-    <!-- About Section -->
-    <section class="section about" id="about">
-        <div class="container">
-            <h2 class="section__title">About Me</h2>
-            <div class="about__content">
-                <div class="about__text">
-                    <p>I'm a passionate and adaptable Data Science &amp; Machine Learning enthusiast, currently pursuing a B.Tech in Artificial Intelligence and Data Science. I have hands-on experience through internships in AI-powered solutions across healthcare, sports analytics, and computer vision domains.</p>
-                    <p>My journey in AI and data science has been driven by a curiosity to solve real-world problems and create impactful solutions that make a difference in people's lives.</p>
-                </div>
-                <div class="about__cards">
-                    <div class="card">
-                        <div class="card__title">What I Bring</div>
-                        <div class="card__text">Strong foundation in Python, TensorFlow, and Computer Vision with hands-on experience in real-time ML model training and deployment.</div>
-                    </div>
-                    <div class="card">
-                        <div class="card__title">My Focus</div>
-                        <div class="card__text">Skilled in data analysis, data scraping, and logic development. Committed to continuous learning and real-world problem solving.</div>
-                    </div>
-                    <div class="card">
-                        <div class="card__title">Goal</div>
-                        <div class="card__text">Seeking opportunities in Data Science, Machine Learning, or AI to contribute to impactful projects while growing in a dynamic environment.</div>
-                    </div>
-                </div>
-            </div>
+      </nav>
+
+      <!-- Accessible Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true"
+        aria-label="Mobile Navigation" aria-hidden="true">
+        <div class="mobile-drawer-header">
+          <div class="nav-identity">
+            <span class="live-beacon"></span>
+            <span>Mohammed Ashiq S</span>
+          </div>
+          <button type="button" class="mobile-drawer-close" id="drawer-close"
+            aria-label="Close navigation menu">&times;</button>
         </div>
-    </section>
-    
-    <!-- Skills Section -->
-    <section class="section skills" id="skills">
-        <div class="container">
-            <h2 class="section__title">Skills &amp; Expertise</h2>
-            <div class="skills__grid">
-                <div class="skill-category">
-                    <h3 class="skill-category__title">Languages</h3>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">Python</span>
-                            <span class="skill-item__percentage">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="90"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3 class="skill-category__title">Libraries</h3>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">TensorFlow</span>
-                            <span class="skill-item__percentage">85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="85"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">PyTorch</span>
-                            <span class="skill-item__percentage">80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">OpenCV</span>
-                            <span class="skill-item__percentage">85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="85"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3 class="skill-category__title">Tools</h3>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">FastAPI</span>
-                            <span class="skill-item__percentage">80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">Docker</span>
-                            <span class="skill-item__percentage">70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="70"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3 class="skill-category__title">Domains</h3>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">Computer Vision</span>
-                            <span class="skill-item__percentage">85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="85"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">NLP</span>
-                            <span class="skill-item__percentage">80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-item__header">
-                            <span class="skill-item__name">Data Analysis</span>
-                            <span class="skill-item__percentage">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar__fill" data-width="90"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <ul class="mobile-nav-list">
+          <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#expertise" class="mobile-nav-link">Expertise</a></li>
+          <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="#workflow" class="mobile-nav-link">Workflow</a></li>
+          <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+          <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+          <li><a href="#education" class="mobile-nav-link">Education</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+          <a href="/resume.pdf" download="Mohammed_Ashiq_S_Resume.pdf" class="btn-primary-action"
+            style="width: 100%; justify-content: center;">
+            <span>Download Resume (PDF)</span>
+          </a>
         </div>
-    </section>
-    
-    <!-- Experience Section -->
-    <section class="section experience" id="experience">
+      </div>
+      <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+    </header>
+
+    <main id="main">
+      <!-- =======================================================================
+           HERO SECTION: OPTION A (MINIMALIST PRECISION & NEURAL CONSTELLATION)
+           ======================================================================= -->
+      <section id="hero" class="hero-dispatch-section">
         <div class="container">
-            <h2 class="section__title">Experience</h2>
-            <div class="experience__timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-content__company">ADOPLE AI</div>
-                        <div class="timeline-content__position">Python &amp; AI Developer</div>
-                        <div class="timeline-content__duration">September 2025 - Present</div>
-                        <div class="timeline-content__description">Currently working as Python &amp; AI Developer, contributing to AI-powered solutions and machine learning projects.</div>
-                    </div>
+
+          <div class="hero-editorial-grid">
+
+            <!-- Left: Editorial Typography & Credibility Framing -->
+            <div>
+              <div class="status-badge" style="margin-bottom: 1.25rem;">
+                <div class="radar-beacon-wrap" aria-hidden="true">
+                  <div class="radar-ping"></div>
+                  <div class="radar-core"></div>
                 </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-content__company">PunchBiz</div>
-                        <div class="timeline-content__position">Data Scientist</div>
-                        <div class="timeline-content__duration">June 2023 - May 2024</div>
-                        <div class="timeline-content__description">Contributed to CrickVision and other AI projects with model logic and training. Worked on real-time ML model development and deployment.</div>
-                    </div>
+                <span>Open to opportunities • 1 Year Production AI Experience</span>
+              </div>
+
+              <h1 class="hero-main-title">
+                Engineering reliable AI systems that <span class="editorial-serif">perform in production</span>.
+              </h1>
+
+              <p class="hero-sub-manifesto">
+                Specialized in <strong>AI-powered applications</strong>, <strong>deterministic agent workflows</strong>,
+                and <strong>intelligent automation</strong>. Developing robust microservices with <strong>FastAPI &amp;
+                  Pydantic</strong>, agentic graphs with <strong>LangGraph</strong>, modern interfaces in <strong>React
+                  &amp; TypeScript</strong>, and deployments on existing <strong>Azure &amp; AWS VMs</strong> with
+                NGINX.
+              </p>
+
+              <div class="hero-buttons-row">
+                <a href="#projects" class="btn-primary-action">
+                  <span>View Selected Projects</span>
+                  <span>&darr;</span>
+                </a>
+                <a href="/resume.pdf" download="Mohammed_Ashiq_S_Resume.pdf" class="btn-ghost-action">
+                  <span>Download Resume (PDF)</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Social Links Bar -->
+              <div class="hero-social-links" aria-label="Professional Profiles">
+                <a href="https://github.com/Ashique993" target="_blank" rel="noopener noreferrer"
+                  class="social-pill-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://linkedin.com/in/ashiq993" target="_blank" rel="noopener noreferrer"
+                  class="social-pill-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="mailto:mohammedashiq992003@gmail.com" class="social-pill-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span>Email</span>
+                </a>
+              </div>
+
+              <!-- Defensible Stats Strip -->
+              <div class="hero-telemetry-strip">
+                <div class="telemetry-cell">
+                  <div class="telemetry-val">3</div>
+                  <div class="telemetry-desc">Production Projects</div>
+                  <div class="telemetry-sub">Enterprise verified architectures</div>
                 </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-content__company">i18n Solutions</div>
-                        <div class="timeline-content__position">Data Analyst</div>
-                        <div class="timeline-content__duration">February 2023 - April 2023</div>
-                        <div class="timeline-content__description">Focused on data scraping, cleaning, and insight generation. Developed skills in data analysis and processing workflows.</div>
-                    </div>
+                <div class="telemetry-cell">
+                  <div class="telemetry-val">4</div>
+                  <div class="telemetry-desc">Industry Roles</div>
+                  <div class="telemetry-sub">1 yr AI Developer + 3 Internships</div>
                 </div>
+                <div class="telemetry-cell">
+                  <div class="telemetry-val">1</div>
+                  <div class="telemetry-desc">B.Tech Degree</div>
+                  <div class="telemetry-sub">AI &amp; Data Science (CGPA 7.33)</div>
+                </div>
+              </div>
             </div>
-        </div>
-    </section>
-    
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-        <div class="container">
-            <h2 class="section__title">Featured Projects</h2>
-            <div class="projects__grid">
-                <div class="project-card">
-                    <div class="project-card__category">Computer Vision</div>
-                    <h3 class="project-card__title">Face Recognition using OpenCV</h3>
-                    <p class="project-card__description">Developed a smart vision system that greets guests using advanced computer vision and facial recognition technology. Implemented real-time face detection and recognition algorithms.</p>
-                    <div class="project-card__tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">OpenCV</span>
-                        <span class="tech-tag">Computer Vision</span>
-                        <span class="tech-tag">Face Recognition</span>
-                    </div>
+
+            <!-- Right: Interactive Constellation Frame -->
+            <div>
+              <div class="hero-neural-frame">
+                <canvas id="hero-neural-canvas" class="hero-neural-canvas"
+                  aria-label="Interactive neural constellation simulation"></canvas>
+                <div class="neural-frame-overlay">
+                  <span style="color: var(--accent-cobalt); font-weight: 700;">● Neural Graph Topology</span>
+                  <span style="color: var(--ink-secondary);">Hover to repel &amp; connect nodes</span>
                 </div>
-                
-                <div class="project-card">
-                    <div class="project-card__category">Healthcare AI</div>
-                    <h3 class="project-card__title">AI-Powered Healthcare Assistant</h3>
-                    <p class="project-card__description">Created an integrated NLP chatbot with hospital locator and doctor connectivity features specifically designed for elderly travelers. Combines natural language processing with location services.</p>
-                    <div class="project-card__tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">NLP</span>
-                        <span class="tech-tag">TensorFlow</span>
-                        <span class="tech-tag">Chatbot</span>
-                        <span class="tech-tag">Healthcare API</span>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-card__category">Sports Analytics</div>
-                    <h3 class="project-card__title">CrickVision - Sports Analytics</h3>
-                    <p class="project-card__description">Contributed to advanced sports analytics AI project at PunchBiz focusing on cricket match analysis, player performance tracking, and predictive modeling.</p>
-                    <div class="project-card__tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Computer Vision</span>
-                        <span class="tech-tag">YOLOv5</span>
-                        <span class="tech-tag">Sports Analytics</span>
-                        <span class="tech-tag">ML</span>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-card__category">Medical AI</div>
-                    <h3 class="project-card__title">Orthopedic Surgery Image Processing</h3>
-                    <p class="project-card__description">R&amp;D project focused on non-CT-based image processing techniques for orthopedic surgery applications. Developed innovative approaches to medical image analysis.</p>
-                    <div class="project-card__tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Medical Imaging</span>
-                        <span class="tech-tag">Image Processing</span>
-                        <span class="tech-tag">Research</span>
-                    </div>
-                </div>
+              </div>
             </div>
+
+          </div>
+
         </div>
-    </section>
-    
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <h2 class="section__title">Get In Touch</h2>
-            <div class="contact__content">
-                <p class="contact__text">I'm always open to discussing new opportunities, collaborations, or just having a chat about AI and technology. Feel free to reach out!</p>
-                
-                <form class="contact__form" id="contactForm">
-                    <div class="form-group">
-                        <label class="form-label" for="name">Name</label>
-                        <input type="text" class="form-input" id="name" name="name" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="email">Email</label>
-                        <input type="email" class="form-input" id="email" name="email" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="message">Message</label>
-                        <textarea class="form-textarea" id="message" name="message" required></textarea>
-                    </div>
-                    
-                    <button type="submit" class="btn btn--primary btn--full-width">Send Message</button>
-                </form>
-                
-                <div class="contact__links">
-                    <a href="mailto:mohammedashiq992003@gmail.com" class="contact__link" target="_blank">
-                        📧 mohammedashiq992003@gmail.com
+      </section>
+
+      <!-- =======================================================================
+           ABOUT SECTION
+           ======================================================================= -->
+      <section id="about" class="container">
+        <div class="about-featured-band">
+          <div class="section-eyebrow">Professional Summary</div>
+          <h2 class="about-lead-title">Engineering Reliable AI Applications &amp; Cloud Workflows</h2>
+          <p class="about-body-text">
+            AI Developer with practical experience in building AI-powered applications, LLM-driven workflows,
+            intelligent automation systems, and full-stack solutions. Experienced in developing Python backends with
+            FastAPI, building responsive React interfaces, and deploying services on cloud virtual machines with NGINX
+            reverse proxy. Committed to engineering dependable, deterministic AI systems that solve genuine enterprise
+            operational challenges.
+          </p>
+          <div class="about-badges-strip">
+            <span class="about-badge-item">Autonomous Agents</span>
+            <span class="about-badge-item">Full-Stack FastAPI &amp; React</span>
+            <span class="about-badge-item">Deterministic Verification</span>
+            <span class="about-badge-item">Cloud VM Deployment</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           CORE SPECIALIZATIONS / EXPERTISE
+           ======================================================================= -->
+      <section id="expertise" class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Architectural Pillars</span>
+          <h2 class="section-heading-title">Three Core Engineering Specializations</h2>
+          <p class="section-intro-text">
+            Bridging autonomous agent orchestration with robust full-stack services, enterprise data processing, and
+            cloud deployment.
+          </p>
+        </div>
+
+        <div class="specializations-asymmetric-grid">
+          <!-- Pillar 1 -->
+          <div class="specialization-card">
+            <div class="competency-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="14" x="3" y="6" rx="2" />
+                <circle cx="9" cy="13" r="1.5" />
+                <circle cx="15" cy="13" r="1.5" />
+                <path d="M12 2v4" />
+                <path d="M7 2h10" />
+              </svg>
+            </div>
+            <h3 class="specialization-card-title">AI &amp; LLM Engineering</h3>
+            <div class="spec-detail-group">
+              <span class="spec-label">Problems I Solve:</span>
+              <p class="spec-text">
+                Eliminating hallucination risks in high-stakes workflows, implementing stateful agentic loops,
+                structured tool calling, and grounding LLM outputs with domain knowledge.
+              </p>
+            </div>
+            <div class="spec-detail-group">
+              <span class="spec-label">Core Technologies:</span>
+              <div class="chips-wrap">
+                <span class="pipeline-node-chip">LangGraph</span>
+                <span class="pipeline-node-chip">Multi-Agent</span>
+                <span class="pipeline-node-chip">RAG</span>
+                <span class="pipeline-node-chip">Prompt Engineering</span>
+                <span class="pipeline-node-chip">Deterministic AST</span>
+              </div>
+            </div>
+            <div class="spec-link-wrap">
+              <a href="/work/sales-outreach/" class="spec-related-link">
+                <span>Explore in InsightFlow Project</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="specialization-card">
+            <div class="competency-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <h3 class="specialization-card-title">Backend &amp; Full-Stack Systems</h3>
+            <div class="spec-detail-group">
+              <span class="spec-label">Problems I Solve:</span>
+              <p class="spec-text">
+                Architecting asynchronous REST APIs with Pydantic schema validation, real-time event streaming over
+                WebSockets, relational data normalization, and type-safe frontends.
+              </p>
+            </div>
+            <div class="spec-detail-group">
+              <span class="spec-label">Core Technologies:</span>
+              <div class="chips-wrap">
+                <span class="pipeline-node-chip">FastAPI</span>
+                <span class="pipeline-node-chip">Python AsyncIO</span>
+                <span class="pipeline-node-chip">React.js</span>
+                <span class="pipeline-node-chip">TypeScript</span>
+                <span class="pipeline-node-chip">PostgreSQL (Neon)</span>
+                <span class="pipeline-node-chip">WebSockets</span>
+              </div>
+            </div>
+            <div class="spec-link-wrap">
+              <a href="/work/financial-analytics/" class="spec-related-link">
+                <span>Explore in Financial Analytics Project</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="specialization-card">
+            <div class="competency-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2" />
+                <line x1="2" x2="22" y1="10" y2="10" />
+              </svg>
+            </div>
+            <h3 class="specialization-card-title">Integrations &amp; Cloud Deployment</h3>
+            <div class="spec-detail-group">
+              <span class="spec-label">Problems I Solve:</span>
+              <p class="spec-text">
+                Integrating legacy and third-party enterprise services (Oracle ORDS, web extractors, messaging webhooks)
+                and configuring runtime environments on existing cloud VMs behind NGINX.
+              </p>
+            </div>
+            <div class="spec-detail-group">
+              <span class="spec-label">Core Technologies:</span>
+              <div class="chips-wrap">
+                <span class="pipeline-node-chip">Docker</span>
+                <span class="pipeline-node-chip">Azure VM</span>
+                <span class="pipeline-node-chip">AWS VM</span>
+                <span class="pipeline-node-chip">NGINX</span>
+                <span class="pipeline-node-chip">Oracle ORDS</span>
+                <span class="pipeline-node-chip">Jina Reader</span>
+              </div>
+            </div>
+            <div class="spec-link-wrap">
+              <a href="#projects" class="spec-related-link">
+                <span>Explore in Web Intelligence Project</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           SELECTED ENGINEERING PROJECTS
+           ======================================================================= -->
+      <section id="projects" class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Portfolio Work</span>
+          <h2 class="section-heading-title">Selected Engineering Projects</h2>
+          <p class="section-intro-text">
+            Production architectures, client solutions, and automation pipelines derived strictly from verified resume
+            engagements.
+          </p>
+        </div>
+
+        <div class="projects-showcase-flow">
+          <!-- Featured Project 1 -->
+          <article class="featured-project-card">
+            <div class="featured-project-header">
+              <div class="project-meta-pills">
+                <span class="project-domain-tag">Multi-Agent Orchestration &amp; Sales AI</span>
+                <span class="project-status-pill status-prototype">Prototype / Internal Tool</span>
+              </div>
+              <h3 class="featured-project-title">
+                <a href="/work/sales-outreach/">InsightFlow – AI-Powered Sales Outreach Automation</a>
+              </h3>
+            </div>
+
+            <div class="featured-project-body-grid">
+              <div class="featured-project-details">
+                <div class="project-narrative-item">
+                  <h4 class="narrative-label">Problem</h4>
+                  <p class="narrative-text">
+                    Manual sales research and outreach creation is time-consuming, highly repetitive, and often results
+                    in generic, low-converting messages. Sales development teams spend hours browsing corporate websites
+                    to extract relevant business information.
+                  </p>
+                </div>
+
+                <div class="project-narrative-item">
+                  <h4 class="narrative-label">Individual Contribution</h4>
+                  <p class="narrative-text">
+                    Architected an end-to-end multi-agent orchestration pipeline using LangGraph to automate lead
+                    qualification and personalization. Engineered asynchronous FastAPI backend services with WebSockets
+                    for real-time extraction progress updates, and developed a reactive React/TypeScript dashboard with
+                    CSV/Excel batch processing.
+                  </p>
+                </div>
+
+                <div class="project-narrative-item">
+                  <h4 class="narrative-label">System Architecture Wire</h4>
+                  <div class="case-architecture-wire">
+                    Web Intelligence Agent &rarr; Company Enrichment Node &rarr; Real-Time WebSockets &rarr; Async
+                    FastAPI Dispatch
+                  </div>
+                </div>
+
+                <div class="featured-project-footer">
+                  <div class="chips-wrap">
+                    <span class="pipeline-node-chip">Python</span>
+                    <span class="pipeline-node-chip">FastAPI</span>
+                    <span class="pipeline-node-chip">React</span>
+                    <span class="pipeline-node-chip">TypeScript</span>
+                    <span class="pipeline-node-chip">LangGraph</span>
+                    <span class="pipeline-node-chip">Docker</span>
+                  </div>
+                  <div class="project-action-links">
+                    <a href="/work/sales-outreach/" class="btn-primary-action"
+                      style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">
+                      <span>Read Case Study</span>
+                      <span>&rarr;</span>
                     </a>
-                    <a href="https://www.linkedin.com/in/ashiq993" class="contact__link" target="_blank">
-                        💼 LinkedIn Profile
+                    <a href="https://github.com/Ashique993" target="_blank" rel="noopener noreferrer"
+                      class="btn-ghost-action" style="padding: 0.65rem 1.15rem; font-size: 0.85rem;">
+                      <span>Codebase</span>
                     </a>
+                  </div>
                 </div>
+              </div>
             </div>
+          </article>
+
+          <!-- Featured Project 2 -->
+          <article class="featured-project-card">
+            <div class="featured-project-header">
+              <div class="project-meta-pills">
+                <span class="project-domain-tag">Financial AI &amp; Core Banking</span>
+                <span class="project-status-pill status-development">Development / Client Solution</span>
+              </div>
+              <h3 class="featured-project-title">
+                <a href="/work/financial-analytics/">Financial Analytics &amp; Conversational AI System</a>
+              </h3>
+            </div>
+
+            <div class="featured-project-body-grid">
+              <div class="featured-project-details">
+                <div class="project-narrative-item">
+                  <h4 class="narrative-label">Problem</h4>
+                  <p class="narrative-text">
+                    Financial analysts and decision-makers require instant conversational access to complex financial
+                    figures and banking records. However, raw LLMs are prone to mathematical hallucination and lack
+                    deterministic integration with structured enterprise databases.
+                  </p>
+                </div>
+
+                <div class="project-narrative-item">
+                  <h4 class="narrative-label">Individual Contribution</h4>
+                  <p class="narrative-text">
+                    Engineered conversational workflows integrated with Oracle REST Data Services (ORDS). Implemented
+                    deterministic Python verification logic separating computational operations from natural language
+                    narration, eliminating arithmetic hallucination in financial queries.
+                  </p>
+                </div>
+
+                <div class="project-narrative-item">
+                  <h4 class="narrative-label">System Architecture Wire</h4>
+                  <div class="case-architecture-wire">
+                    Conversational NLP &rarr; 2-Stage Planner/Narrator &rarr; Oracle ORDS Bridge &rarr; Deterministic
+                    AST Verifier
+                  </div>
+                </div>
+
+                <div class="featured-project-footer">
+                  <div class="chips-wrap">
+                    <span class="pipeline-node-chip">Python</span>
+                    <span class="pipeline-node-chip">FastAPI</span>
+                    <span class="pipeline-node-chip">Oracle ORDS</span>
+                    <span class="pipeline-node-chip">React</span>
+                    <span class="pipeline-node-chip">TypeScript</span>
+                    <span class="pipeline-node-chip">LangGraph</span>
+                  </div>
+                  <div class="project-action-links">
+                    <a href="/work/financial-analytics/" class="btn-primary-action"
+                      style="padding: 0.65rem 1.25rem; font-size: 0.85rem;">
+                      <span>Read Case Study</span>
+                      <span>&rarr;</span>
+                    </a>
+                    <a href="https://github.com/Ashique993" target="_blank" rel="noopener noreferrer"
+                      class="btn-ghost-action" style="padding: 0.65rem 1.15rem; font-size: 0.85rem;">
+                      <span>Codebase</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Compact Project 3 -->
+          <article class="compact-project-card">
+            <div class="compact-card-header">
+              <div class="project-meta-pills">
+                <span class="project-domain-tag">Autonomous Web Intelligence</span>
+                <span class="project-status-pill status-internal">Internal Automation Pipeline</span>
+              </div>
+              <h3 class="compact-project-title">Autonomous Web Intelligence &amp; Digest Pipeline</h3>
+            </div>
+
+            <div class="compact-card-body">
+              <p class="compact-project-summary">
+                Automated web intelligence workflows involving content extraction, data processing, and information
+                summarization using Jina Reader and Apify actors. Contributed to automated monthly executive digest
+                generation delivered directly via WhatsApp Business API webhooks.
+              </p>
+
+              <div class="case-architecture-wire" style="margin-bottom: 1.25rem;">
+                <strong>System Wire:</strong> Sitemap Traversal &rarr; Jina Reader / Apify &rarr; Markdown Synthesis
+                &rarr; WhatsApp Webhook Dispatch
+              </div>
+
+              <div class="compact-card-footer">
+                <div class="chips-wrap">
+                  <span class="pipeline-node-chip">Python</span>
+                  <span class="pipeline-node-chip">FastAPI</span>
+                  <span class="pipeline-node-chip">Jina Reader</span>
+                  <span class="pipeline-node-chip">Apify</span>
+                  <span class="pipeline-node-chip">WhatsApp API</span>
+                </div>
+                <a href="https://github.com/Ashique993" target="_blank" rel="noopener noreferrer"
+                  class="case-github-link">
+                  <span>Source Code</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p class="footer__text">&copy; 2025 Mohammed Ashiq S. Crafted with GSAP &amp; passion.</p>
+      </section>
+
+      <!-- =======================================================================
+           INTERACTIVE AI AGENT WORKFLOW EXPLORER
+           ======================================================================= -->
+      <section id="workflow" class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Interactive System Architecture</span>
+          <h2 class="section-heading-title">Interactive AI Agent Workflow Explorer</h2>
+          <p class="section-intro-text">
+            Scroll or select each stage to inspect the execution lifecycle, data transforms, and verification safeguards
+            applied in production agent pipelines.
+          </p>
         </div>
+
+        <div class="signature-blueprint-box">
+          <div class="blueprint-meta-bar">
+            <div>
+              <span class="blueprint-meta-tag">
+                ARCHITECTURE DEMONSTRATION // VERIFIED EXECUTION LIFECYCLE
+              </span>
+            </div>
+            <div class="blueprint-meta-spec">
+              STATE: CHECKPOINTED • MEMORY: REDIS / LANEDB • BACKEND: FASTAPI + ORDS
+            </div>
+          </div>
+
+          <div class="workflow-disclaimer-note">
+            Architecture demonstration: Illustrates the execution lifecycle and verification safeguards applied in
+            production agent workflows.
+          </div>
+
+          <!-- Scrubber Steps -->
+          <div class="blueprint-step-pipeline" role="tablist" aria-label="AI Agent Pipeline Stages">
+            <button type="button" class="agent-step-card active" data-step="0" role="tab" aria-selected="true"
+              id="step-btn-0">
+              <span class="step-seq">STAGE 01</span>
+              <h4 class="step-name">Web Intelligence</h4>
+              <p class="step-details">Sitemap extraction &amp; markdown sanitization via Jina Reader &amp; Apify.</p>
+            </button>
+
+            <button type="button" class="agent-step-card" data-step="1" role="tab" aria-selected="false"
+              id="step-btn-1">
+              <span class="step-seq">STAGE 02</span>
+              <h4 class="step-name">Agent Planner</h4>
+              <p class="step-details">LangGraph 2-stage Planner + Narrator orchestrating structured tool queries.</p>
+            </button>
+
+            <button type="button" class="agent-step-card" data-step="2" role="tab" aria-selected="false"
+              id="step-btn-2">
+              <span class="step-seq">STAGE 03</span>
+              <h4 class="step-name">Deterministic Verifier</h4>
+              <p class="step-details">Python AST verification &amp; invariant validation eliminating math
+                hallucinations.</p>
+            </button>
+
+            <button type="button" class="agent-step-card" data-step="3" role="tab" aria-selected="false"
+              id="step-btn-3">
+              <span class="step-seq">STAGE 04</span>
+              <h4 class="step-name">Cloud &amp; API Dispatch</h4>
+              <p class="step-details">FastAPI endpoint dispatch hosted on Azure/AWS VM behind NGINX reverse proxy.</p>
+            </button>
+          </div>
+
+          <!-- Inspector Panel with Real Breakdown -->
+          <div class="blueprint-inspector-panel">
+            <div class="inspector-header">
+              <span id="inspector-title">STAGE 01 // Web Intelligence</span>
+              <span class="inspector-tag-verified">VERIFIED ARCHITECTURE ✓</span>
+            </div>
+
+            <!-- Stage Structured Breakdown -->
+            <div class="inspector-fields-grid" id="inspector-fields">
+              <div class="inspector-field-cell">
+                <span class="cell-label">Responsibility</span>
+                <span class="cell-value" id="field-responsibility">Automated sitemap extraction, web scraping, and
+                  markdown sanitization.</span>
+              </div>
+              <div class="inspector-field-cell">
+                <span class="cell-label">Input</span>
+                <span class="cell-value" id="field-input">Target URLs, company domains, search queries.</span>
+              </div>
+              <div class="inspector-field-cell">
+                <span class="cell-label">Processing</span>
+                <span class="cell-value" id="field-processing">Anti-bot bypass, DOM parsing, structured markdown
+                  conversion, token truncation.</span>
+              </div>
+              <div class="inspector-field-cell">
+                <span class="cell-label">Output</span>
+                <span class="cell-value" id="field-output">Sanitized, high-density markdown documents for RAG
+                  context.</span>
+              </div>
+              <div class="inspector-field-cell" style="grid-column: 1 / -1;">
+                <span class="cell-label">Tools &amp; Services</span>
+                <span class="cell-value" id="field-tools">Jina Reader API, Apify Actors, Python AsyncIO.</span>
+              </div>
+            </div>
+
+            <!-- Code Sample -->
+            <div class="inspector-code-block">
+              <pre style="margin: 0; overflow-x: auto; color: #CBD5E1; line-height: 1.6;"><code id="inspector-code">class IntelligencePipeline:
+    async def extract_web_markdown(self, target_url: str) -> CleanMarkdown:
+        raw_content = await jina_reader.fetch(target_url, bypass_antibot=True)
+        return clean_markdown_for_rag(raw_content, max_tokens=1024)</code></pre>
+            </div>
+
+            <div class="inspector-telemetry-bar" id="inspector-meta">
+              PARSER: Jina Reader API • LATENCY: ~420ms • FORMAT: Clean Markdown
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           TECHNICAL SKILLS & STACK
+           ======================================================================= -->
+      <section id="skills" class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Engineering Matrix</span>
+          <h2 class="section-heading-title">Technical Skills &amp; Stack</h2>
+          <p class="section-intro-text">
+            Core competencies, programming languages, and deployment environments verified through production
+            engineering.
+          </p>
+        </div>
+
+        <div class="skills-balanced-grid">
+          <!-- Group 1 -->
+          <div class="skill-group-card">
+            <h3 class="skill-group-title">
+              <span class="skill-group-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </span>
+              <span>AI &amp; LLM Engineering</span>
+            </h3>
+            <div class="skill-chips-cloud">
+              <span class="skill-chip">LangGraph</span>
+              <span class="skill-chip">Multi-Agent Systems</span>
+              <span class="skill-chip">Agentic Workflows</span>
+              <span class="skill-chip">Retrieval-Augmented Generation (RAG)</span>
+              <span class="skill-chip">Prompt Engineering</span>
+              <span class="skill-chip">LLM Integration (Gemini, OpenAI)</span>
+              <span class="skill-chip">Deterministic AST Verification</span>
+            </div>
+          </div>
+
+          <!-- Group 2 -->
+          <div class="skill-group-card">
+            <h3 class="skill-group-title">
+              <span class="skill-group-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+              <span>Programming Languages</span>
+            </h3>
+            <div class="skill-chips-cloud">
+              <span class="skill-chip">Python (AsyncIO)</span>
+              <span class="skill-chip">JavaScript (ES6+)</span>
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">SQL</span>
+              <span class="skill-chip">HTML5 / CSS3</span>
+            </div>
+          </div>
+
+          <!-- Group 3 -->
+          <div class="skill-group-card">
+            <h3 class="skill-group-title">
+              <span class="skill-group-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                  <line x1="6" x2="6.01" y1="6" y2="6" />
+                  <line x1="6" x2="6.01" y1="18" y2="18" />
+                </svg>
+              </span>
+              <span>Backend &amp; Frontend</span>
+            </h3>
+            <div class="skill-chips-cloud">
+              <span class="skill-chip">FastAPI</span>
+              <span class="skill-chip">React.js</span>
+              <span class="skill-chip">Node.js</span>
+              <span class="skill-chip">Express.js</span>
+              <span class="skill-chip">REST API Design</span>
+              <span class="skill-chip">Pydantic</span>
+              <span class="skill-chip">WebSockets</span>
+              <span class="skill-chip">Tailwind CSS</span>
+              <span class="skill-chip">Vite</span>
+            </div>
+          </div>
+
+          <!-- Group 4 -->
+          <div class="skill-group-card">
+            <h3 class="skill-group-title">
+              <span class="skill-group-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </span>
+              <span>Databases &amp; Integrations</span>
+            </h3>
+            <div class="skill-chips-cloud">
+              <span class="skill-chip">PostgreSQL</span>
+              <span class="skill-chip">Neon DB Cloud</span>
+              <span class="skill-chip">Oracle REST Data Services (ORDS)</span>
+              <span class="skill-chip">Redis</span>
+              <span class="skill-chip">Jina Reader</span>
+              <span class="skill-chip">Apify</span>
+              <span class="skill-chip">WhatsApp Business API</span>
+              <span class="skill-chip">Google Drive API</span>
+            </div>
+          </div>
+
+          <!-- Group 5 -->
+          <div class="skill-group-card">
+            <h3 class="skill-group-title">
+              <span class="skill-group-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="5" rx="2" />
+                  <line x1="2" x2="22" y1="10" y2="10" />
+                </svg>
+              </span>
+              <span>Cloud, DevOps &amp; Tools</span>
+            </h3>
+            <div class="skill-chips-cloud">
+              <span class="skill-chip">Docker</span>
+              <span class="skill-chip">Azure Virtual Machines</span>
+              <span class="skill-chip">AWS Virtual Machines</span>
+              <span class="skill-chip">NGINX Reverse Proxy</span>
+              <span class="skill-chip">Git &amp; GitHub</span>
+              <span class="skill-chip">Linux / Bash</span>
+              <span class="skill-chip">Postman</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           PROFESSIONAL EXPERIENCE
+           ======================================================================= -->
+      <section id="experience" class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Industry Track Record</span>
+          <h2 class="section-heading-title">Professional Experience</h2>
+          <p class="section-intro-text">
+            Practical industry track record delivering machine learning, data engineering, and production services.
+          </p>
+
+          <!-- Career Progression Line -->
+          <div class="career-progression-bar" aria-label="Career Path Progression">
+            <span class="progression-pill">Data Collection</span>
+            <span class="progression-arrow">&rarr;</span>
+            <span class="progression-pill">Computer Vision</span>
+            <span class="progression-arrow">&rarr;</span>
+            <span class="progression-pill">AI Application Development</span>
+            <span class="progression-arrow">&rarr;</span>
+            <span class="progression-pill">Full-Stack &amp; Cloud Deployment</span>
+          </div>
+        </div>
+
+        <div class="ledger-timeline">
+          <!-- Role 1: Adople AI -->
+          <div class="ledger-entry">
+            <div class="ledger-node" aria-hidden="true"></div>
+            <div class="ledger-card">
+              <div class="ledger-header">
+                <div>
+                  <h3 class="ledger-role">AI Developer</h3>
+                  <div class="ledger-org">Adople AI</div>
+                </div>
+                <div class="ledger-meta-group">
+                  <span class="status-badge" style="margin-right: 0.5rem;"><span class="status-dot-active"></span>Open
+                    to opportunities</span>
+                  <span class="ledger-dates">2025 – Present</span>
+                </div>
+              </div>
+              <p class="ledger-role-desc">
+                Developing AI-powered applications, LLM-driven workflows, intelligent automation solutions, and
+                full-stack business systems across cloud environments.
+              </p>
+              <ul class="ledger-bullets">
+                <li>Architected and developed AI-powered applications and intelligent automation workflows using
+                  LangGraph and FastAPI, connecting agentic orchestration with production databases and external APIs.
+                </li>
+                <li>Developed full-stack interfaces in React and TypeScript with real-time WebSocket telemetry, enabling
+                  live visibility into multi-stage autonomous lead research and data enrichment.</li>
+                <li>Built enterprise data integration pipelines connecting Oracle REST Data Services (ORDS) with
+                  deterministic Python calculation modules to eliminate mathematical hallucinations in financial
+                  workflows.</li>
+                <li>I deployed and hosted applications on existing Azure and AWS VMs, configured runtime ports and NGINX
+                  reverse proxy, and coordinated domain/subdomain mapping with the IT administrator. I did not provision
+                  the VMs.</li>
+              </ul>
+              <div class="chips-wrap" style="margin-top: 1rem;">
+                <span class="pipeline-node-chip">FastAPI</span>
+                <span class="pipeline-node-chip">LangGraph</span>
+                <span class="pipeline-node-chip">React.js</span>
+                <span class="pipeline-node-chip">TypeScript</span>
+                <span class="pipeline-node-chip">Docker</span>
+                <span class="pipeline-node-chip">Azure VM</span>
+                <span class="pipeline-node-chip">AWS VM</span>
+                <span class="pipeline-node-chip">NGINX</span>
+                <span class="pipeline-node-chip">Oracle ORDS</span>
+                <span class="pipeline-node-chip">Jina Reader</span>
+                <span class="pipeline-node-chip">PostgreSQL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role 2: PunchBiz II -->
+          <div class="ledger-entry">
+            <div class="ledger-node" aria-hidden="true"></div>
+            <div class="ledger-card">
+              <div class="ledger-header">
+                <div>
+                  <h3 class="ledger-role">Intern</h3>
+                  <div class="ledger-org">PunchBiz – Phase II</div>
+                </div>
+                <span class="ledger-dates">January 2024 – May 2024</span>
+              </div>
+              <p class="ledger-role-desc">
+                Technical implementation, algorithm refinement, and application workflow reliability testing.
+              </p>
+              <ul class="ledger-bullets">
+                <li>Implemented algorithm refinement and computer vision testing for high-speed sports video analytics
+                  using Python and OpenCV.</li>
+                <li>Evaluated model detection accuracy through iterative empirical testing and assisted in debugging
+                  application workflow bottlenecks.</li>
+              </ul>
+              <div class="chips-wrap" style="margin-top: 1rem;">
+                <span class="pipeline-node-chip">Computer Vision</span>
+                <span class="pipeline-node-chip">OpenCV</span>
+                <span class="pipeline-node-chip">Python</span>
+                <span class="pipeline-node-chip">Testing &amp; Validation</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role 3: PunchBiz I -->
+          <div class="ledger-entry">
+            <div class="ledger-node" aria-hidden="true"></div>
+            <div class="ledger-card">
+              <div class="ledger-header">
+                <div>
+                  <h3 class="ledger-role">Data Scientist Intern</h3>
+                  <div class="ledger-org">PunchBiz – Phase I</div>
+                </div>
+                <span class="ledger-dates">May 2023 – October 2023</span>
+              </div>
+              <p class="ledger-role-desc">
+                Data science activities, analytical workflows, and baseline model development.
+              </p>
+              <ul class="ledger-bullets">
+                <li>Conducted exploratory data analysis, data preparation, and baseline machine learning model
+                  development across multi-source datasets.</li>
+                <li>Identified model output anomalies and improved analytical pipeline quality through structured
+                  experimentation and error logging.</li>
+              </ul>
+              <div class="chips-wrap" style="margin-top: 1rem;">
+                <span class="pipeline-node-chip">Machine Learning</span>
+                <span class="pipeline-node-chip">Data Science</span>
+                <span class="pipeline-node-chip">Data Preparation</span>
+                <span class="pipeline-node-chip">Python</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role 4: i18n Solutions -->
+          <div class="ledger-entry">
+            <div class="ledger-node" aria-hidden="true"></div>
+            <div class="ledger-card">
+              <div class="ledger-header">
+                <div>
+                  <h3 class="ledger-role">Data Collection / Web Scraping Intern</h3>
+                  <div class="ledger-org">i18n Solutions</div>
+                </div>
+                <span class="ledger-dates">February 2023 – April 2023</span>
+              </div>
+              <p class="ledger-role-desc">
+                Web data collection and scraping from online sources, organizing into structured datasets for analytical
+                processing.
+              </p>
+              <ul class="ledger-bullets">
+                <li>Developed targeted web scraping scripts to extract domain data from structured online directories
+                  and public sources.</li>
+                <li>Organized, normalized, and preprocessed raw scraped data into high-integrity datasets for downstream
+                  analytical workflows.</li>
+              </ul>
+              <div class="chips-wrap" style="margin-top: 1rem;">
+                <span class="pipeline-node-chip">Web Scraping</span>
+                <span class="pipeline-node-chip">Data Cleaning</span>
+                <span class="pipeline-node-chip">Dataset Organization</span>
+                <span class="pipeline-node-chip">Python</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           EDUCATION & ACADEMIC FOUNDATIONS
+           ======================================================================= -->
+      <section id="education" class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Academic Dossier</span>
+          <h2 class="section-heading-title">Education &amp; Community Leadership</h2>
+          <p class="section-intro-text">
+            Formal foundations in computer science, machine learning principles, and distributed architectures.
+          </p>
+        </div>
+
+        <div class="signature-blueprint-box">
+          <div class="education-grid">
+            <div>
+              <span class="education-degree-tag">UNDERGRADUATE DEGREE</span>
+              <h3 class="education-degree-title">
+                Bachelor of Technology in Artificial Intelligence and Data Science
+              </h3>
+              <div class="education-institution">
+                Knowledge Institute of Technology • Salem, Tamil Nadu, India (Nov 2021 – May 2025)
+              </div>
+              <p class="education-summary">
+                Specialized in Machine Learning, Deep Neural Networks, Natural Language Processing, and Distributed
+                Systems. Active technical mentor and community organizer for <strong>Google Developer Groups (GDG)
+                  Salem</strong>.
+              </p>
+            </div>
+            <div class="education-grade-box">
+              <div class="education-gpa-val">7.33</div>
+              <div class="education-gpa-label">Cumulative GPA</div>
+              <div class="education-gpa-sub">First Class with Distinction</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           CONTACT SECTION
+           ======================================================================= -->
+      <section id="contact" class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Inquiries &amp; Collaborations</span>
+          <h2 class="section-heading-title">Let's Build Something Intelligent Together</h2>
+          <p class="section-intro-text">
+            Available for AI Developer positions, engineering roles, and high-impact technical collaborations.
+          </p>
+        </div>
+
+        <div class="contact-dossier-split">
+          <!-- Left: Direct Coordinates -->
+          <div class="direct-comms-list">
+            <a href="mailto:mohammedashiq992003@gmail.com" class="comms-link-card">
+              <div class="comms-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </div>
+              <div>
+                <div class="comms-label">Email</div>
+                <div class="comms-value">mohammedashiq992003@gmail.com</div>
+              </div>
+            </a>
+
+            <a href="tel:+919500668952" class="comms-link-card">
+              <div class="comms-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                  <path d="M12 18h.01" />
+                </svg>
+              </div>
+              <div>
+                <div class="comms-label">Phone</div>
+                <div class="comms-value">+91 9500668952</div>
+              </div>
+            </a>
+
+            <a href="https://github.com/Ashique993" target="_blank" rel="noopener noreferrer" class="comms-link-card">
+              <div class="comms-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </div>
+              <div>
+                <div class="comms-label">GitHub</div>
+                <div class="comms-value">github.com/Ashique993</div>
+              </div>
+            </a>
+
+            <a href="https://linkedin.com/in/ashiq993" target="_blank" rel="noopener noreferrer"
+              class="comms-link-card">
+              <div class="comms-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </div>
+              <div>
+                <div class="comms-label">LinkedIn</div>
+                <div class="comms-value">linkedin.com/in/ashiq993</div>
+              </div>
+            </a>
+
+            <a href="/resume.pdf" download="Mohammed_Ashiq_S_Resume.pdf" class="comms-link-card">
+              <div class="comms-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="comms-label">Resume</div>
+                <div class="comms-value">Download PDF</div>
+              </div>
+            </a>
+
+            <div class="comms-link-card" style="cursor: default;">
+              <div class="comms-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="comms-label">Location</div>
+                <div class="comms-value">Tamil Nadu, India</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Form -->
+          <div class="transmission-form-card">
+            <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--ink-primary); margin-bottom: 0.5rem;">
+              Send a Direct Message
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 1.5rem;">
+              Fill in your contact details and message below. Usually responds within 24–48 business hours.
+            </p>
+
+            <form id="contact-form" novalidate>
+              <div>
+                <label for="trans-name" class="field-label">YOUR NAME <span
+                    style="color: var(--accent-cobalt);">*</span></label>
+                <input type="text" id="trans-name" class="input-field" placeholder="e.g. John Doe" required>
+                <div class="field-error-msg" id="name-error"></div>
+              </div>
+
+              <div>
+                <label for="trans-email" class="field-label">EMAIL ADDRESS <span
+                    style="color: var(--accent-cobalt);">*</span></label>
+                <input type="email" id="trans-email" class="input-field" placeholder="e.g. john@company.com" required>
+                <div class="field-error-msg" id="email-error"></div>
+              </div>
+
+              <div>
+                <label for="trans-subject" class="field-label">SUBJECT <span
+                    style="color: var(--accent-cobalt);">*</span></label>
+                <input type="text" id="trans-subject" class="input-field"
+                  placeholder="e.g. AI Developer Opportunity / System Consultation" required>
+                <div class="field-error-msg" id="subject-error"></div>
+              </div>
+
+              <div>
+                <label for="trans-msg" class="field-label">MESSAGE <span
+                    style="color: var(--accent-cobalt);">*</span></label>
+                <textarea id="trans-msg" class="textarea-field"
+                  placeholder="Specify project requirements, team context, or role specifications..."
+                  required></textarea>
+                <div class="field-error-msg" id="msg-error"></div>
+              </div>
+
+              <div class="reply-time-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span>Usually responds within 24–48 business hours.</span>
+              </div>
+
+              <button type="submit" class="btn-primary-action" id="contact-submit-btn"
+                style="width: 100%; justify-content: center; border-radius: var(--radius-sm); padding: 0.95rem;">
+                <span id="submit-btn-text">Send message</span>
+                <span id="submit-btn-arrow">&rarr;</span>
+              </button>
+
+              <div id="contact-form-status" class="form-status-box" role="status" aria-live="polite"
+                style="display: none;"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================================
+         FOOTER
+         ======================================================================= -->
+    <footer class="footer-ledger">
+      <div class="container footer-content">
+        <div>
+          <div style="font-weight: 800; font-size: 1.1rem; color: var(--ink-primary); margin-bottom: 0.25rem;">
+            Mohammed Ashiq S
+          </div>
+          <div style="color: var(--ink-secondary); font-size: 0.9rem;">
+            AI Developer / AI Engineer • Tamil Nadu, India • <a href="mailto:mohammedashiq992003@gmail.com"
+              style="color: var(--accent-cobalt); text-decoration: underline;">mohammedashiq992003@gmail.com</a>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+          <button id="btn-motion-toggle" class="motion-toggle-pill" aria-pressed="false"
+            aria-label="Toggle motion animations">
+            <span class="motion-indicator-dot" aria-hidden="true"></span>
+            <span id="motion-status-text">Motion: On</span>
+          </button>
+          <a href="/resume.pdf" download="Mohammed_Ashiq_S_Resume.pdf" class="footer-link">Resume PDF</a>
+          <a href="https://github.com/Ashique993" target="_blank" rel="noopener noreferrer"
+            class="footer-link">GitHub</a>
+          <a href="https://linkedin.com/in/ashiq993" target="_blank" rel="noopener noreferrer"
+            class="footer-link">LinkedIn</a>
+          <button id="btn-scroll-top" class="btn-ghost-action"
+            style="padding: 0.4rem 0.85rem; font-family: var(--font-mono); font-size: 0.78rem;"
+            aria-label="Scroll to top of page">
+            TOP &uarr;
+          </button>
+        </div>
+      </div>
     </footer>
-    
-    <!-- Scroll to Top -->
-    <button class="scroll-top" id="scrollTop">
-        ↑
-    </button>
-    
-    <script>
-        // GSAP Setup
-        gsap.registerPlugin(ScrollTrigger, TextPlugin);
-        
-        // Global variables for state management
-        let isLoading = true;
-        let currentTheme = 'dark';
-        let particleCount = 50;
-        let particles = [];
-        
-        // Cache DOM selectors for performance
-        const elements = {
-            loader: document.getElementById('loader'),
-            nav: document.getElementById('nav'),
-            scrollProgressBar: document.getElementById('scrollProgressBar'),
-            themeToggle: document.getElementById('themeToggle'),
-            scrollTop: document.getElementById('scrollTop'),
-            contactForm: document.getElementById('contactForm'),
-            particles: document.getElementById('particles')
-        };
-        
-        // Initialize application
-        function init() {
-            createParticles();
-            setupGSAPAnimations();
-            setupEventListeners();
-            setupScrollTriggers();
-            startLoadingAnimation();
-        }
-        
-        // Loading Animation
-        function startLoadingAnimation() {
-            const loaderText = elements.loader.querySelector('.loader__text');
-            
-            const loadingTL = gsap.timeline({
-                onComplete: () => {
-                    isLoading = false;
-                    hideLoader();
-                }
-            });
-            
-            loadingTL
-                .to(loaderText, {
-                    text: "Loading...",
-                    duration: 0.5,
-                    ease: "none"
-                })
-                .to(loaderText, {
-                    text: "Initializing GSAP...",
-                    duration: 0.5,
-                    ease: "none"
-                })
-                .to(loaderText, {
-                    text: "Ready!",
-                    duration: 0.3,
-                    ease: "none"
-                })
-                .to(elements.loader, {
-                    opacity: 0,
-                    duration: 0.5,
-                    ease: "power2.out"
-                });
-        }
-        
-        function hideLoader() {
-            gsap.set(elements.loader, { display: 'none' });
-            startPageAnimations();
-        }
-        
-        // Master Timeline for Page Load
-        function startPageAnimations() {
-            const masterTL = gsap.timeline({
-                defaults: { duration: 1, ease: "power3.out" }
-            });
-            
-            // Navigation reveal
-            masterTL.from(elements.nav, {
-                y: -100,
-                opacity: 0,
-                duration: 0.8,
-                ease: "back.out(1.7)"
-            });
-            
-            // Hero section animations
-            masterTL.from('#greeting', {
-                y: 50,
-                opacity: 0,
-                duration: 0.8
-            }, "-=0.5")
-            .from('#heroName', {
-                y: 100,
-                opacity: 0,
-                duration: 1,
-                ease: "power4.out"
-            }, "-=0.3")
-            .from('#heroTitle', {
-                y: 30,
-                opacity: 0,
-                duration: 0.8
-            }, "-=0.3")
-            .from('#heroCta .btn', {
-                y: 50,
-                opacity: 0,
-                duration: 0.6,
-                stagger: 0.2,
-                ease: "back.out(1.7)"
-            }, "-=0.2");
-            
-            // Animate particles
-            masterTL.from('.particle', {
-                scale: 0,
-                opacity: 0,
-                duration: 1,
-                stagger: 0.02,
-                ease: "back.out(1.7)"
-            }, "-=1");
-            
-            // Start continuous particle animation
-            startParticleAnimation();
-        }
-        
-        // Create Particles
-        function createParticles() {
-            const container = elements.particles;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                
-                const size = Math.random() * 4 + 2;
-                const x = Math.random() * 100;
-                const y = Math.random() * 100;
-                
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${x}%`;
-                particle.style.top = `${y}%`;
-                
-                container.appendChild(particle);
-                particles.push(particle);
-            }
-        }
-        
-        function startParticleAnimation() {
-            particles.forEach((particle, index) => {
-                gsap.to(particle, {
-                    y: `+=${Math.random() * 100 + 50}`,
-                    x: `+=${Math.random() * 60 - 30}`,
-                    rotation: 360,
-                    duration: Math.random() * 10 + 15,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "sine.inOut",
-                    delay: Math.random() * 2
-                });
-                
-                gsap.to(particle, {
-                    opacity: Math.random() * 0.7 + 0.3,
-                    duration: Math.random() * 3 + 2,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "sine.inOut",
-                    delay: Math.random() * 2
-                });
-            });
-        }
-        
-        // Setup GSAP Animations
-        function setupGSAPAnimations() {
-            // Smooth scrolling
-            gsap.to(window, {
-                scrollTo: { y: 0, autoKill: false },
-                duration: 0.1
-            });
-        }
-        
-        // Setup ScrollTrigger Animations
-        function setupScrollTriggers() {
-            // About section animation
-            gsap.from('.about .section__title', {
-                scrollTrigger: {
-                    trigger: '.about',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out'
-            });
-            
-            gsap.from('.about__text p', {
-                scrollTrigger: {
-                    trigger: '.about__content',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.2,
-                ease: 'power3.out'
-            });
-            
-            gsap.from('.about__cards .card', {
-                scrollTrigger: {
-                    trigger: '.about__cards',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 50,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.15,
-                ease: 'back.out(1.7)'
-            });
-            
-            // Skills section animation
-            gsap.from('.skills .section__title', {
-                scrollTrigger: {
-                    trigger: '.skills',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out'
-            });
-            
-            gsap.from('.skill-category', {
-                scrollTrigger: {
-                    trigger: '.skills__grid',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 60,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.2,
-                ease: 'back.out(1.7)'
-            });
-            
-            // Animate skill bars
-            ScrollTrigger.batch('.skill-bar__fill', {
-                onEnter: (elements) => {
-                    elements.forEach((bar) => {
-                        const width = bar.getAttribute('data-width');
-                        gsap.to(bar, {
-                            width: `${width}%`,
-                            duration: 1.5,
-                            ease: 'power2.out',
-                            delay: 0.2
-                        });
-                        
-                        // Animate percentage counter
-                        const percentage = bar.closest('.skill-item').querySelector('.skill-item__percentage');
-                        gsap.from(percentage, {
-                            textContent: '0%',
-                            duration: 1.5,
-                            ease: 'power2.out',
-                            snap: { textContent: 1 },
-                            delay: 0.2,
-                            onUpdate: function() {
-                                const current = Math.round(this.progress() * width);
-                                percentage.textContent = `${current}%`;
-                            }
-                        });
-                    });
-                },
-                start: 'top 80%'
-            });
-            
-            // Experience section
-            gsap.from('.experience .section__title', {
-                scrollTrigger: {
-                    trigger: '.experience',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out'
-            });
-            
-            gsap.from('.timeline-item', {
-                scrollTrigger: {
-                    trigger: '.experience__timeline',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                x: (index) => index % 2 === 0 ? -100 : 100,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.3,
-                ease: 'back.out(1.7)'
-            });
-            
-            // Projects section
-            gsap.from('.projects .section__title', {
-                scrollTrigger: {
-                    trigger: '.projects',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out'
-            });
-            
-            ScrollTrigger.batch('.project-card', {
-                onEnter: (cards) => {
-                    gsap.from(cards, {
-                        y: 80,
-                        opacity: 0,
-                        rotationY: 15,
-                        duration: 0.8,
-                        stagger: 0.15,
-                        ease: 'back.out(1.7)'
-                    });
-                },
-                start: 'top 80%'
-            });
-            
-            // Contact section
-            gsap.from('.contact .section__title', {
-                scrollTrigger: {
-                    trigger: '.contact',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out'
-            });
-            
-            gsap.from('.contact__text', {
-                scrollTrigger: {
-                    trigger: '.contact__content',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                ease: 'power3.out'
-            });
-            
-            gsap.from('.form-group', {
-                scrollTrigger: {
-                    trigger: '.contact__form',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 40,
-                opacity: 0,
-                duration: 0.6,
-                stagger: 0.1,
-                ease: 'power3.out'
-            });
-            
-            gsap.from('.contact__links .contact__link', {
-                scrollTrigger: {
-                    trigger: '.contact__links',
-                    start: 'top 90%',
-                    toggleActions: 'play none none reverse'
-                },
-                y: 20,
-                opacity: 0,
-                duration: 0.6,
-                stagger: 0.1,
-                ease: 'back.out(1.7)'
-            });
-        }
-        
-        // Event Listeners
-        function setupEventListeners() {
-            // Navigation links
-            document.querySelectorAll('.nav__link').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const targetId = link.getAttribute('href').substring(1);
-                    const targetSection = document.getElementById(targetId);
-                    
-                    if (targetSection) {
-                        gsap.to(window, {
-                            duration: 1.5,
-                            scrollTo: { y: targetSection.offsetTop, offsetY: 80 },
-                            ease: "power2.inOut"
-                        });
-                    }
-                    
-                    // Update active nav link
-                    updateActiveNavLink(targetId);
-                });
-            });
-            
-            // Scroll progress
-            window.addEventListener('scroll', updateScrollProgress);
-            window.addEventListener('scroll', toggleScrollTopButton);
-            window.addEventListener('scroll', updateActiveNavOnScroll);
-            
-            // Scroll to top button
-            elements.scrollTop.addEventListener('click', () => {
-                gsap.to(window, {
-                    duration: 1.5,
-                    scrollTo: { y: 0 },
-                    ease: "power2.inOut"
-                });
-            });
-            
-            // Theme toggle
-            elements.themeToggle.addEventListener('click', toggleTheme);
-            
-            // Contact form
-            elements.contactForm.addEventListener('submit', handleFormSubmit);
-            
-            // Form input animations
-            document.querySelectorAll('.form-input, .form-textarea').forEach(input => {
-                input.addEventListener('focus', () => {
-                    gsap.to(input, {
-                        scale: 1.02,
-                        duration: 0.3,
-                        ease: 'power2.out'
-                    });
-                });
-                
-                input.addEventListener('blur', () => {
-                    gsap.to(input, {
-                        scale: 1,
-                        duration: 0.3,
-                        ease: 'power2.out'
-                    });
-                });
-            });
-            
-            // Project card hover effects
-            document.querySelectorAll('.project-card').forEach(card => {
-                card.addEventListener('mouseenter', () => {
-                    gsap.to(card, {
-                        scale: 1.05,
-                        rotationY: 5,
-                        rotationX: 5,
-                        duration: 0.4,
-                        ease: 'power2.out'
-                    });
-                });
-                
-                card.addEventListener('mouseleave', () => {
-                    gsap.to(card, {
-                        scale: 1,
-                        rotationY: 0,
-                        rotationX: 0,
-                        duration: 0.4,
-                        ease: 'power2.out'
-                    });
-                });
-            });
-            
-            // Button hover effects
-            document.querySelectorAll('.btn').forEach(btn => {
-                btn.addEventListener('mouseenter', () => {
-                    gsap.to(btn, {
-                        scale: 1.05,
-                        duration: 0.3,
-                        ease: 'back.out(1.7)'
-                    });
-                });
-                
-                btn.addEventListener('mouseleave', () => {
-                    gsap.to(btn, {
-                        scale: 1,
-                        duration: 0.3,
-                        ease: 'back.out(1.7)'
-                    });
-                });
-            });
-            
-            // Magnetic effect for primary buttons
-            document.querySelectorAll('.btn--primary').forEach(btn => {
-                btn.addEventListener('mousemove', (e) => {
-                    const rect = btn.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-                    
-                    gsap.to(btn, {
-                        x: x * 0.1,
-                        y: y * 0.1,
-                        duration: 0.3,
-                        ease: 'power2.out'
-                    });
-                });
-                
-                btn.addEventListener('mouseleave', () => {
-                    gsap.to(btn, {
-                        x: 0,
-                        y: 0,
-                        duration: 0.5,
-                        ease: 'elastic.out(1, 0.3)'
-                    });
-                });
-            });
-        }
-        
-        function updateScrollProgress() {
-            const scrollTop = window.pageYOffset;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPercent = (scrollTop / docHeight) * 100;
-            elements.scrollProgressBar.style.width = `${scrollPercent}%`;
-        }
-        
-        function toggleScrollTopButton() {
-            const scrollTop = window.pageYOffset;
-            if (scrollTop > 500) {
-                elements.scrollTop.classList.add('visible');
-            } else {
-                elements.scrollTop.classList.remove('visible');
-            }
-        }
-        
-        function updateActiveNavOnScroll() {
-            const sections = document.querySelectorAll('.section');
-            const scrollPos = window.pageYOffset + 150;
-            
-            sections.forEach(section => {
-                const top = section.offsetTop;
-                const bottom = top + section.offsetHeight;
-                
-                if (scrollPos >= top && scrollPos < bottom) {
-                    updateActiveNavLink(section.id);
-                }
-            });
-        }
-        
-        function updateActiveNavLink(activeId) {
-            document.querySelectorAll('.nav__link').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('data-section') === activeId) {
-                    link.classList.add('active');
-                }
-            });
-        }
-        
-        function toggleTheme() {
-            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            elements.themeToggle.textContent = currentTheme === 'dark' ? '🌙' : '☀️';
-            
-            gsap.to(elements.themeToggle, {
-                rotation: 360,
-                duration: 0.5,
-                ease: 'back.out(1.7)'
-            });
-            
-            // Note: In a real implementation, you would toggle CSS classes or CSS variables here
-            // For this demo, we're keeping the dark theme consistent
-        }
-        
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            
-            const submitBtn = e.target.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-            
-            // Animate submit button
-            gsap.to(submitBtn, {
-                scale: 0.95,
-                duration: 0.1,
-                ease: 'power2.out',
-                yoyo: true,
-                repeat: 1
-            });
-            
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-            
-            // Simulate form submission
-            setTimeout(() => {
-                submitBtn.textContent = 'Message Sent! ✓';
-                submitBtn.style.background = 'var(--color-success)';
-                
-                // Reset form
-                setTimeout(() => {
-                    e.target.reset();
-                    submitBtn.textContent = originalText;
-                    submitBtn.disabled = false;
-                    submitBtn.style.background = '';
-                }, 2000);
-            }, 1500);
-        }
-        
-        // Initialize application when DOM is loaded
-        document.addEventListener('DOMContentLoaded', init);
-        
-        // Refresh ScrollTrigger on window resize
-        window.addEventListener('resize', () => {
-            ScrollTrigger.refresh();
-        });
-        
-        // Cleanup on page unload
-        window.addEventListener('beforeunload', () => {
-            ScrollTrigger.killAll();
-        });
-    </script>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>

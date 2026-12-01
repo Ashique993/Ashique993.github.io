@@ -1,0 +1,52 @@
+# ==============================================================================
+# GITIGNORE — Root Repository
+# ==============================================================================
+
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Production build outputs
+dist/
+*/dist/
+build/
+*/build/
+
+# Code intelligence & graph caches
+graphify-out/
+*/graphify-out/
+.graphify/
+*/.graphify/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Operating System metadata
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# IDE & Editor caches
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary & Cache files
+.cache/
+*/.cache/
+.temp/
+.tmp/

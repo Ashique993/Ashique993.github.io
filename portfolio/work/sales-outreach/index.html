@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightFlow Case Study — Mohammed Ashiq S</title>
+  <meta name="description" content="Case study of InsightFlow: AI-Powered Sales Outreach Automation by Mohammed Ashiq S. Architecture, problem, implementation, and results.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#F8F7F4">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/portfolio.css">
+</head>
+<body style="background-color: var(--color-canvas); color: var(--ink-primary);">
+
+  <header class="site-nav-container">
+    <nav class="nav-dock-bar" aria-label="System Navigation">
+      <a href="/" class="nav-identity" aria-label="Home">
+        <span class="live-beacon" title="Active"></span>
+        <span>Mohammed Ashiq S</span>
+      </a>
+
+      <ul class="nav-links-list">
+        <li><a href="/#hero" class="nav-item-link">Home</a></li>
+        <li><a href="/#expertise" class="nav-item-link">Expertise</a></li>
+        <li><a href="/#projects" class="nav-item-link active">Projects</a></li>
+        <li><a href="/#skills" class="nav-item-link">Skills</a></li>
+        <li><a href="/#experience" class="nav-item-link">Experience</a></li>
+        <li><a href="/#contact" class="nav-item-link">Contact</a></li>
+      </ul>
+
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-action-cta">Download Resume</a>
+      </div>
+    </nav>
+  </header>
+
+  <main style="padding-top: calc(72px + 3rem); padding-bottom: 5rem;">
+    <article class="container" style="max-width: 860px;">
+      
+      <div style="margin-bottom: 2rem;">
+        <a href="/#projects" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-cobalt); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600;">
+          &larr; Back to Selected Projects
+        </a>
+      </div>
+
+      <header style="margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-hairline);">
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <span class="case-tag-badge">Sales Intelligence &amp; Agentic AI</span>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); background: rgba(29, 78, 216, 0.08); color: var(--accent-cobalt); font-weight: 600;">Status: Prototype</span>
+        </div>
+        <h1 style="font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: var(--tracking-tight); line-height: 1.15; margin-bottom: 1rem;">
+          InsightFlow – AI-Powered Sales Outreach Automation
+        </h1>
+        <p style="font-size: 1.15rem; color: var(--ink-secondary); line-height: 1.6;">
+          An autonomous sales outreach platform streamlining lead research, company enrichment, lead qualification, and personalized outreach copy generation through AI-driven workflows.
+        </p>
+      </header>
+
+      <!-- Architecture Wire Box -->
+      <section style="background: var(--color-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2.5rem; box-shadow: var(--shadow-subtle);">
+        <h2 style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 0.75rem;">
+          Execution Pipeline Wire
+        </h2>
+        <div style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent-cobalt); font-weight: 600; line-height: 1.6;">
+          Lead Research Agent &rarr; Company Enrichment Node &rarr; Real-Time WebSockets &rarr; Docker Compose
+        </div>
+      </section>
+
+      <!-- Section: Overview -->
+      <section style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.85rem;">Overview</h2>
+        <p style="font-size: 1rem; color: var(--ink-secondary); line-height: 1.7;">
+          InsightFlow is an autonomous sales outreach automation platform designed to compress hours of manual prospecting into a unified, interactive workflow. It handles end-to-end prospect discovery, firmographic enrichment, and hyper-personalized outbound messaging.
+        </p>
+      </section>
+
+      <!-- Section: The Problem -->
+      <section style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.85rem;">Problem</h2>
+        <p style="font-size: 1rem; color: var(--ink-secondary); line-height: 1.7;">
+          Manual B2B sales research, company qualification, and personalized outreach copy generation is time-intensive and difficult to scale across sales teams. Sales representatives spend significant time gathering context across diverse websites, leaving less time for meaningful client conversations.
+        </p>
+      </section>
+
+      <!-- Section: My Individual Contributions -->
+      <section style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.85rem;">My Contributions</h2>
+        <ul style="padding-left: 1.25rem; font-size: 1rem; color: var(--ink-secondary); line-height: 1.75;">
+          <li>Developed the full-stack application supporting lead research, company enrichment, lead qualification, and personalized sales outreach using AI-driven workflows.</li>
+          <li>Built Python backend REST APIs and AI processing workflows using FastAPI.</li>
+          <li>Engineered frontend capabilities in React and TypeScript for CSV/Excel spreadsheet uploads and real-time processing visibility using WebSockets.</li>
+          <li>Integrated Google Drive uploads for seamless corporate document synchronization.</li>
+          <li>Containerized the entire application stack using Docker Compose for reliable local and server deployments.</li>
+        </ul>
+      </section>
+
+      <!-- Section: Technologies -->
+      <section style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.85rem;">Technologies</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <span class="pipeline-node-chip">Python</span>
+          <span class="pipeline-node-chip">FastAPI</span>
+          <span class="pipeline-node-chip">React.js</span>
+          <span class="pipeline-node-chip">TypeScript</span>
+          <span class="pipeline-node-chip">Docker</span>
+          <span class="pipeline-node-chip">WebSockets</span>
+          <span class="pipeline-node-chip">Google Drive API</span>
+        </div>
+      </section>
+
+      <!-- Section: Challenges and Solutions -->
+      <section style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.85rem;">Challenges &amp; Solutions</h2>
+        <p style="font-size: 1rem; color: var(--ink-secondary); line-height: 1.7;">
+          <strong>Challenge:</strong> Providing real-time progress visibility for multi-step AI enrichment tasks without blocking HTTP requests or causing client timeouts on batch uploads.<br>
+          <strong>Solution:</strong> Implemented WebSocket event streaming on the FastAPI backend, allowing the React frontend to visualize active enrichment stages and step-by-step reasoning tokens live as each lead is processed.
+        </p>
+      </section>
+
+      <!-- Section: Results -->
+      <section style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 0.85rem;">Results</h2>
+        <p style="font-size: 1rem; color: var(--ink-secondary); line-height: 1.7;">
+          Enabled automated batch enrichment and qualification of leads directly from uploaded spreadsheets with live step-by-step reasoning visibility, packaged cleanly into reproducible Docker containers.
+        </p>
+      </section>
+
+      <!-- Section: Links -->
+      <section style="padding-top: 1.5rem; border-top: 1px solid var(--border-hairline); display: flex; gap: 1rem; align-items: center;">
+        <a href="https://github.com/Ashique993/InsightFlow_AI-Sales_Outreach_Automation" target="_blank" rel="noopener noreferrer" class="btn-primary-action">
+          <span>View GitHub Codebase</span>
+          <span>&rarr;</span>
+        </a>
+        <a href="/#projects" class="btn-ghost-action">
+          <span>All Projects</span>
+        </a>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="footer-ledger">
+    <div class="container footer-content">
+      <div>
+        <div style="font-weight: 800; color: var(--ink-primary); margin-bottom: 0.25rem;">Mohammed Ashiq S</div>
+        <div>AI Developer • LLM Applications &amp; Full-Stack Systems • Tamil Nadu, India</div>
+      </div>
+      <div>
+        <a href="/#projects" style="color: var(--accent-cobalt); text-decoration: none; font-weight: 600;">Back to Portfolio &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
