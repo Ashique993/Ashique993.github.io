@@ -39,10 +39,15 @@ jobs:
           VITE_BASE: /portfolio/
         run: npm run build
 
+      - name: Prepare Pages directory
+        run: |
+          mkdir -p pages-root/portfolio
+          cp -r portfolio/dist/* pages-root/portfolio/
+
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: portfolio/dist
+          path: pages-root
 
   deploy:
     environment:
